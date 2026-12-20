@@ -45,6 +45,13 @@ Summaries: `LLM_BACKEND=auto` uses `claude -p` (owner's subscription, model from
 owner chose **haiku**) when no ANTHROPIC_API_KEY is set. If the CLI login expires the batch stops;
 owner runs /login, then re-run (idempotent).
 
+## New reading video checklist (owner, 2026-12-20)
+- Video title format: `[DVCON2026]Paper Title` (US has no suffix; others `[DVCON2024_INDIA]`, `[DVCON2023_JPN]`), max 100 chars.
+- Description: Paper Reading Archive block, then the dvcon-proceedings.org document page URL below it.
+- The owner may upload with a date-only title and empty description: identify the paper from YouTube auto captions.
+- YouTube login expires every 7 days: run yt-auth in the background, owner opens the URL on any device and pastes
+  back the final `http://localhost:8765/?state=...&code=...` address; curl it locally to finish.
+
 ## Storage / scaling (decided 2026-10-22)
 Stay on SQLite (owner asked about MongoDB; not worth it for a static site). Measured at 106 papers:
 DB ~14 KB, dump ~8 KB, figure ~75 KB, build ~0.12 s per paper. Limits are elsewhere — around 1,000
