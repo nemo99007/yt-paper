@@ -4596,6 +4596,48 @@
       "year": 2026,
       "markdown_path": "papers/ref-20261106-051e-a-3-tiered-agentic-ai-framework-for-verification-regression.md",
       "created_at": "2026-11-06T23:44:08+09:00"
+    },
+    {
+      "id": "ref-20261220-1859",
+      "title": "A GPT-2 Tabular Transformer Model for Automated DRAM Verification",
+      "source_type": "PAPER",
+      "source_url": "https://dvcon-proceedings.org/wp-content/uploads/submission_84.pdf",
+      "authors": "Lorenzo Ferretti (Micron Technology), Surya Teja Bandlamudi (Micron Technology), Shailesh Sharma (Micron Technology), Chinmaya Behera (Micron Technology), Nihar Athreyas (Micron Technology), Vikram Narayan (Micron Technology), Samir Mittal (Micron Technology)",
+      "category": "Verification",
+      "tags": [
+        "DRAM",
+        "GPT-2",
+        "Coverage closure",
+        "Rarity score",
+        "BFM"
+      ],
+      "one_line_summary": "The paper proposes an RTF (REaLTabFormer-based) conditional tabular GPT-2 generator that turns plusarg test configurations plus a coverbin rarity score into closed-loop BFM regressions, reaching 93.23% coverage versus 85.34% for an industry AI tool on a 497K-bin DRAM design at a 6K-simulation budget.",
+      "key_insights": [
+        "A GPT-2 REaLTabFormer model conditioned on a coverbin rarity score generates plusarg configurations that are simulated and fed back for retraining, reaching 93.23% coverage (RTF-3K) versus 85.34% for the industry AI tool at the same 6K simulation total (+7.89%).",
+        "Gains come largely from discovering new bins: RTF-1K/2K/3K hit 1,722/3,264/4,174 new bins versus 1,024 for the industry tool, and the paper reports 1.7-2x more unique bins overall.",
+        "Merging the industry tool and RTF runs gives 90.92%, 93.62%, and 94.65% coverage at 1K, 2K, and 3K budgets, suggesting the two flows explore complementary regions of the plusarg space.",
+        "Caveats for adoption: evaluation covers one legacy DRAM design with only the industry-tool baseline (no random baseline), rarity thresholds (<=150, 150-400, >=400 hits) are empirical, and reported coverage is the maximum across runs with differing run counts (6, 3, and 2).",
+        "Model fidelity is reported as 96.15% marginal-distribution and 97.11% column-correlation similarity, and a 75% conditional threshold performed best in the threshold sweep (Fig. 6)."
+      ],
+      "detailed_summary": "### Background and Problem\n- BFM-based DRAM verification steers UVM tests through plusargs, but the plusarg space is too large to explore exhaustively. Minimal contributing test sets matter because gate-level simulation is far more expensive.\n- Prior AI approaches (Bayesian networks, GA, NN, MAB, decision trees, RL) mainly estimate test impact. This work instead generates new synthetic plusarg configurations, conditioned on coverage rarity, using a tabular transformer.\n\n### Architecture and Methodology\n- Past weekly contributing tests are labeled by coverbin hit frequency into Rarest (≤150 hits), Rare (150–400), and Common (>400). A per-test rarity score is appended as columns to the plusarg table.\n- A REaLTabFormer GPT-2 model is trained on this table. A conditional layer adds relation-operator and threshold columns, so sampling targets a user-set rarity mix (70/10/20 Rarest/Rare/Common, plus 10% random tests).\n- Batches of 200 tests are simulated on the BFM, coverage is added to the training set, and the model is retrained across 1K/2K/3K budgets, totaling 6K simulations.\n\n```mermaid\nflowchart LR\n  A[Past contributing tests] --> B[Coverbin hit frequency]\n  B --> C[Rarity groups and score]\n  C --> D[RTF training: plusargs + score]\n  D --> E[Conditional sampling]\n  E --> F[BFM simulation batch]\n  F -->|add coverage, retrain| D\n```\n\n### Results and Conclusions\n- On a 497K-bin legacy DRAM design, coverage versus the industry AI tool (85.34%) is 87.68% for RTF-1K (+2.34), 91.66% for RTF-2K (+6.32), and 93.23% for RTF-3K (+7.89).\n- Over four weeks, average gains are 4.2%, 7.8%, and 9.2%, with lower standard deviation. Merging with the industry tool reaches 90.92–94.65%.\n- Scope is limited to one design and one baseline, with no random-sampling comparison. Thresholds are empirical, and the 75% conditional threshold performed best.",
+      "one_line_summary_ko": "이 논문은 RTF(REaLTabFormer 기반) 조건부 tabular GPT-2 생성기를 제안합니다. 이 모델은 plusarg 테스트 구성과 coverbin rarity score를 사용해 BFM 회귀를 폐루프로 구동하며, 497K bin 규모의 DRAM 설계에서 6K 시뮬레이션 예산으로 산업용 AI 툴의 85.34%보다 높은 93.23% 커버리지를 달성했습니다.",
+      "key_insights_ko": [
+        "rarity score로 조건화된 GPT-2 REaLTabFormer 모델이 plusarg 구성을 생성하고, 이를 시뮬레이션한 결과를 재학습에 다시 반영합니다. 동일한 총 6K 시뮬레이션에서 RTF-3K는 93.23% 커버리지를 달성해 산업용 AI 툴의 85.34% 대비 +7.89%를 기록했습니다.",
+        "이득은 주로 새로운 bin 발견에서 나옵니다. RTF-1K/2K/3K는 1,722/3,264/4,174개의 새 bin을 찾았고, 산업용 툴은 1,024개였으며, 논문은 전체적으로 1.7-2배 더 많은 고유 bin을 보고합니다.",
+        "산업용 AI 툴과 RTF 실행 결과를 병합하면 1K/2K/3K 예산에서 각각 90.92%, 93.62%, 94.65% 커버리지가 나옵니다. 두 흐름이 plusarg 공간의 서로 다른 영역을 탐색하는 것으로 보입니다.",
+        "도입 시 유의점: 평가는 하나의 레거시 DRAM 설계와 산업용 툴 베이스라인만 포함하며 랜덤 샘플링 베이스라인은 없습니다. rarity 임계값(<=150, 150-400, >=400 hit)은 경험적으로 정해졌고, 보고된 커버리지는 실행 횟수가 다른(6, 3, 2회) 실행들 중 최댓값입니다.",
+        "모델 충실도는 marginal distribution 96.15%, column correlation 97.11%로 보고되었습니다. 임계값 스윕(Fig. 6)에서는 조건 임계값 75%가 가장 좋은 성능을 보였습니다."
+      ],
+      "detailed_summary_ko": "### 배경 및 문제\n- BFM 기반 DRAM 검증은 UVM 테스트를 plusarg로 제어하지만, plusarg 공간이 너무 커서 전수 탐색이 불가능합니다. gate-level 시뮬레이션은 비용이 훨씬 크기 때문에 최소한의 contributing test 집합을 찾는 것이 중요합니다.\n- 기존 AI 접근법(Bayesian network, GA, NN, MAB, decision tree, RL)은 주로 테스트의 영향을 추정합니다. 이 연구는 tabular transformer를 사용하여 커버리지 rarity에 조건화된 새로운 합성 plusarg 구성을 직접 생성합니다.\n\n### 구조 및 방법론\n- 과거 주간 contributing test를 coverbin hit 빈도로 Rarest(≤150 hit), Rare(150–400), Common(>400)으로 분류합니다. 테스트별 rarity score를 plusarg 테이블에 열로 추가합니다.\n- 이 테이블로 REaLTabFormer GPT-2 모델을 학습합니다. 조건부 레이어는 relation operator와 threshold 열을 추가하여, 사용자가 설정한 rarity 비율(Rarest/Rare/Common 70/10/20, 추가로 랜덤 테스트 10%)을 목표로 샘플링합니다.\n- 200개 테스트 배치를 BFM에서 시뮬레이션하고, 커버리지를 학습 데이터에 추가한 뒤 1K/2K/3K 예산 단위로 재학습하며, 총 6K 시뮬레이션까지 수행합니다.\n\n### 결과 및 결론\n- 497K bin 규모의 레거시 DRAM 설계에서 산업용 AI 툴(85.34%) 대비 커버리지는 RTF-1K 87.68%(+2.34), RTF-2K 91.66%(+6.32), RTF-3K 93.23%(+7.89)입니다.\n- 4주 동안의 평균 향상폭은 4.2%, 7.8%, 9.2%이며 표준편차도 더 낮습니다. 산업용 툴과 병합하면 90.92–94.65%에 도달합니다.\n- 범위는 하나의 설계와 하나의 베이스라인으로 제한되며 랜덤 샘플링 비교는 없습니다. 임계값은 경험적으로 정해졌고, 조건 임계값 75%가 가장 좋은 성능을 보였습니다.",
+      "figure_path": "assets/figures/ref-20261220-1859.png",
+      "figure_caption": "Fig. 1. RTF-based flow overview. Training data are leveraged to derive a rarity score. Both are then used to train a model and generate new tests.",
+      "official_url": null,
+      "official_label": "",
+      "venue": "DVCon",
+      "region": "US",
+      "year": 2026,
+      "markdown_path": "papers/ref-20261220-1859-a-gpt-2-tabular-transformer-model-for-automated-dram-verific.md",
+      "created_at": "2026-12-20T17:10:32+09:00"
     }
   ],
   "youtube_videos": [
@@ -4676,6 +4718,12 @@
       "video_url": "https://www.youtube.com/watch?v=4zIAfvjzt4M",
       "video_title": "Fault Localization for Hardware Design Code with Time-Aware Program Spectrum",
       "published_at": "2024-02-08T16:03:50Z"
+    },
+    {
+      "video_id": "5INuJpCw5Sw",
+      "video_url": "https://www.youtube.com/watch?v=5INuJpCw5Sw",
+      "video_title": "20 December 2026",
+      "published_at": "2026-12-20T07:56:57Z"
     },
     {
       "video_id": "5lzMBOmdQkQ",
@@ -5820,6 +5868,11 @@
     {
       "resource_id": "ref-20261106-051e",
       "video_id": "3iOQeS7Uzfc",
+      "timestamp_note": null
+    },
+    {
+      "resource_id": "ref-20261220-1859",
+      "video_id": "5INuJpCw5Sw",
       "timestamp_note": null
     }
   ]

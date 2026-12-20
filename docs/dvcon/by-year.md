@@ -7,6 +7,7 @@
 | Paper | Region / Conference | Topic | Videos |
 |---|---|---|---|
 | [A 3-tiered agentic AI Framework for Verification Regression](../papers/ref-20261106-051e-a-3-tiered-agentic-ai-framework-for-verification-regression.md) | US | Verification | :material-youtube: 1 |
+| [A GPT-2 Tabular Transformer Model for Automated DRAM Verification](../papers/ref-20261220-1859-a-gpt-2-tabular-transformer-model-for-automated-dram-verific.md) | US | Verification | :material-youtube: 1 |
 
 ## 2025
 

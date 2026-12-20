@@ -17,6 +17,7 @@
 | [[DVCon2020] Automated RTL Update for Abutted Design](49BqlsA06io.md) | 1 | [:material-youtube:](https://www.youtube.com/watch?v=49BqlsA06io) |
 | [[DVCON2019] Coherency Verification & Deadlock Detection Using Perspec/Portable Stimulus](4qtButQK_lU.md) | 1 | [:material-youtube:](https://www.youtube.com/watch?v=4qtButQK_lU) |
 | [Fault Localization for Hardware Design Code with Time-Aware Program Spectrum](4zIAfvjzt4M.md) | 1 | [:material-youtube:](https://www.youtube.com/watch?v=4zIAfvjzt4M) |
+| [20 December 2026](5INuJpCw5Sw.md) | 1 | [:material-youtube:](https://www.youtube.com/watch?v=5INuJpCw5Sw) |
 | [[DVCON2013]Pragmatic Verification Reuse in a Vertical World](5lzMBOmdQkQ.md) | 1 | [:material-youtube:](https://www.youtube.com/watch?v=5lzMBOmdQkQ) |
 | [[DVCON2025]Enhancing SDC Verification in SoCs: Heatmap Visualization  Machine Learning Approaches](67KjBs3Uw-Q.md) | 1 | [:material-youtube:](https://www.youtube.com/watch?v=67KjBs3Uw-Q) |
 | [[DVCON2023]DatagenDV: Python Constrained Random Test Stimulus Framework](7g-3vBeMZLo.md) | 1 | [:material-youtube:](https://www.youtube.com/watch?v=7g-3vBeMZLo) |
