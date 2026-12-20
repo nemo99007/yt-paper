@@ -18,7 +18,7 @@ authors: Jin Choi (Samsung), Sangwoo Noh (Samsung), Seonghee Yim (Samsung), Youn
 youtube_videos:
 - video_id: 3iOQeS7Uzfc
   url: https://www.youtube.com/watch?v=3iOQeS7Uzfc
-  title: A 3-tiered agentic AI Framework for Verification Regression
+  title: '[DVCON2026]A 3-tiered agentic AI Framework for Verification Regression'
   timestamp: null
 ---
 
@@ -239,6 +239,6 @@ youtube_videos:
 
 ## Videos
 
-<div class="video-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/3iOQeS7Uzfc" title="A 3-tiered agentic AI Framework for Verification Regression" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="video-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/3iOQeS7Uzfc" title="[DVCON2026]A 3-tiered agentic AI Framework for Verification Regression" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
-**A 3-tiered agentic AI Framework for Verification Regression** — [Watch on YouTube](https://www.youtube.com/watch?v=3iOQeS7Uzfc) · [Video page](../videos/3iOQeS7Uzfc.md)
+**[DVCON2026]A 3-tiered agentic AI Framework for Verification Regression** — [Watch on YouTube](https://www.youtube.com/watch?v=3iOQeS7Uzfc) · [Video page](../videos/3iOQeS7Uzfc.md)
