@@ -18,7 +18,7 @@ authors: Lorenzo Ferretti (Micron Technology), Surya Teja Bandlamudi (Micron Tec
 youtube_videos:
 - video_id: 5INuJpCw5Sw
   url: https://www.youtube.com/watch?v=5INuJpCw5Sw
-  title: 20 December 2026
+  title: '[DVCON2026]A GPT-2 Tabular Transformer Model for Automated DRAM Verification'
   timestamp: null
 ---
 
@@ -249,6 +249,6 @@ flowchart LR
 
 ## Videos
 
-<div class="video-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/5INuJpCw5Sw" title="20 December 2026" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="video-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/5INuJpCw5Sw" title="[DVCON2026]A GPT-2 Tabular Transformer Model for Automated DRAM Verification" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
-**20 December 2026** — [Watch on YouTube](https://www.youtube.com/watch?v=5INuJpCw5Sw) · [Video page](../videos/5INuJpCw5Sw.md)
+**[DVCON2026]A GPT-2 Tabular Transformer Model for Automated DRAM Verification** — [Watch on YouTube](https://www.youtube.com/watch?v=5INuJpCw5Sw) · [Video page](../videos/5INuJpCw5Sw.md)
